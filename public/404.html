@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Page not found · dumbdown</title>
+  <style>
+    /* Served for any missing address at any depth, so every path here is absolute. */
+    @font-face { font-family: Quattro; src: url("/write/build/fonts/ia-writer-quattro-latin-400-normal.woff2") format("woff2"); font-display: swap; }
+    @font-face { font-family: Quattro; font-weight: 700; src: url("/write/build/fonts/ia-writer-quattro-latin-700-normal.woff2") format("woff2"); font-display: swap; }
+    :root {
+      color-scheme: light dark;
+      --page: light-dark(#fcfcfb, #161c27);
+      --ink: light-dark(#1c222b, #dde2ea);
+      --soft: light-dark(#666e7a, #8f99aa);
+      --mark: light-dark(#b45309, #f5b83d);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; min-height: 100dvh; display: grid; align-content: center; background: var(--page); color: var(--ink); font: 19px/1.7 Quattro, ui-sans-serif, system-ui, sans-serif; }
+    main { width: 100%; max-width: 46rem; margin: 0 auto; padding: 32px 80px; overflow-wrap: anywhere; }
+    .corner { color: var(--soft); opacity: .55; }
+    .corner:last-child { text-align: right; }
+    h1 { margin: .7em 0 .5em; font-size: 1.95em; line-height: 1.22; letter-spacing: -.015em; }
+    .mark { color: var(--mark); font-weight: 400; }
+    h1 .mark { display: inline-block; width: 1.75em; margin-left: -1.75em; padding-right: .4em; text-align: right; }
+    ul { list-style: none; margin: 1.4em 0; padding: 0; }
+    a { display: inline-block; padding: 5px 0; color: inherit; text-decoration-color: var(--mark); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    a:hover { text-decoration-thickness: 2px; }
+    a:focus-visible { outline: 2px solid var(--mark); outline-offset: 3px; }
+    @media (max-width: 860px) {
+      main { padding: 32px 22px; }
+      h1 { font-size: 1.6em; }
+      h1 .mark { width: auto; margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="corner" aria-hidden="true">+++</div>
+    <h1><span class="mark" aria-hidden="true">//</span>Page not found</h1>
+    <p>There's nothing at <span id="address">this address</span>. The link may be old, or mistyped.</p>
+    <ul>
+      <li><span class="mark" aria-hidden="true">-</span> <a href="/write/">Start writing</a></li>
+      <li><span class="mark" aria-hidden="true">-</span> <a href="/">Go to the home page</a></li>
+    </ul>
+    <div class="corner" aria-hidden="true">+++</div>
+  </main>
+  <script>
+    // textContent, so an address can never be read as markup
+    const { pathname } = location;
+    document.getElementById('address').textContent = pathname.length > 80 ? `${pathname.slice(0, 80)}…` : pathname;
+  </script>
+</body>
+</html>
