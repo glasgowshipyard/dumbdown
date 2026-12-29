@@ -1,2 +1,5 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Built by `npm run build:editor`
+public/write/build/** linguist-generated
