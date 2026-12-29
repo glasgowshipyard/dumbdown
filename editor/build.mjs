@@ -31,6 +31,8 @@ const options = {
   target: ['chrome123', 'firefox120', 'safari17.5'],
   minify: !watch,
   loader: { '.woff2': 'file' },
+  // Already served from public/fonts, so link to it rather than ship a copy
+  external: ['../../fonts/*'],
   assetNames: 'fonts/[name]',
   chunkNames: 'chunks/[name]-[hash]',
   legalComments: 'none',

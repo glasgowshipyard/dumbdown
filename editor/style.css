@@ -4,6 +4,8 @@
 @font-face { font-family: "JetBrains Mono"; font-weight: 700; src: url("@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: Literata; src: url("@fontsource/literata/files/literata-latin-400-normal.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: Literata; font-weight: 700; src: url("@fontsource/literata/files/literata-latin-700-normal.woff2") format("woff2"); font-display: swap; }
+/* Regular is the only weight we have, so the browser thickens it for headings */
+@font-face { font-family: Native; src: url("../../fonts/Native-Regular.otf") format("opentype"); font-display: swap; }
 /* Letters outside Western Europe, fetched only when a document uses them */
 @font-face { font-family: Quattro; src: url("@fontsource/ia-writer-quattro/files/ia-writer-quattro-extra-400-normal.woff2") format("woff2"); font-display: swap; unicode-range: U+100-130, U+132-151, U+154-24F, U+1E00-1EFF, U+2190-2193; }
 @font-face { font-family: Quattro; font-weight: 700; src: url("@fontsource/ia-writer-quattro/files/ia-writer-quattro-extra-700-normal.woff2") format("woff2"); font-display: swap; unicode-range: U+100-130, U+132-151, U+154-24F, U+1E00-1EFF, U+2190-2193; }
@@ -26,6 +28,7 @@
 
   --quattro: Quattro, "iA Writer Quattro S", ui-sans-serif, system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --native: Native, var(--mono);
   --serif: Literata, "Iowan Old Style", Georgia, serif;
   --face: var(--quattro);
   --size: 19px;
@@ -35,6 +38,7 @@
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
 :root[data-face="mono"] { --face: var(--mono); }
+:root[data-face="native"] { --face: var(--native); }
 :root[data-face="serif"] { --face: var(--serif); }
 :root[data-width="short"] { --measure: 52ch; }
 :root[data-width="long"] { --measure: 82ch; }
@@ -210,10 +214,10 @@ main::after { inset: auto 14px 0 0; background: linear-gradient(transparent, var
 .panel { inset: 52px 14px auto auto; margin: 0; width: 292px; padding: 16px; border-radius: 12px; }
 .panel fieldset { border: 0; margin: 0 0 16px; padding: 0; display: flex; }
 .panel legend { padding: 0 0 7px; color: var(--soft); }
-.faces { gap: 8px; }
-.faces label { flex: 1; display: grid; justify-items: center; gap: 2px; padding: 8px 0 9px; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+.panel .faces { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.faces label { display: grid; justify-items: center; gap: 2px; padding: 8px 0 9px; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
 .faces span { font-size: 26px; line-height: 1.3; }
-.face-quattro { font-family: var(--quattro); } .face-mono { font-family: var(--mono); } .face-serif { font-family: var(--serif); }
+.face-quattro { font-family: var(--quattro); } .face-mono { font-family: var(--mono); } .face-native { font-family: var(--native); } .face-serif { font-family: var(--serif); }
 .panel input[type="radio"] { position: absolute; opacity: 0; pointer-events: none; }
 .faces label:has(:checked) { border-color: var(--mark); box-shadow: inset 0 0 0 1px var(--mark); }
 .choice label { flex: 1; text-align: center; padding: 7px 0; cursor: pointer; border: 1px solid var(--line); border-left-width: 0; color: var(--soft); }
