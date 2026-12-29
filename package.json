@@ -10,10 +10,16 @@
     "test": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --coverage",
     "deploy": "wrangler publish",
     "worker": "wrangler dev",
+    "build:editor": "node editor/build.mjs",
     "build:worker": "npm run test",
     "build": "npm run test"
   },
-  "keywords": ["markdown", "html", "parser", "formatter"],
+  "keywords": [
+    "markdown",
+    "html",
+    "parser",
+    "formatter"
+  ],
   "author": "",
   "license": "ISC",
   "dependencies": {
@@ -22,7 +28,22 @@
     "jsdom": "^26.0.0"
   },
   "devDependencies": {
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/legacy-modes": "^6.5.5",
+    "@codemirror/search": "^6.7.3",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.5",
+    "@fontsource/ia-writer-quattro": "^6.0.0",
+    "@fontsource/jetbrains-mono": "^6.0.1",
+    "@fontsource/literata": "^6.0.2",
+    "@lezer/highlight": "^1.2.5",
+    "@lezer/javascript": "^1.5.8",
+    "@lezer/json": "^1.0.3",
+    "@lezer/python": "^1.1.22",
+    "esbuild": "^0.28.2",
     "jest": "^29.7.0",
+    "katex": "^0.19.4",
     "wrangler": "^3.0.0"
   }
 }

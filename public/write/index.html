@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <title>Write · dumbdown</title>
+  <meta name="description" content="A quiet, full-screen editor for dumbdown: plain text that reads well on its own.">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    // Before first paint, so a chosen theme never flashes the other one.
+    try {
+      const { theme } = JSON.parse(localStorage.getItem('dumbdown:settings')) || {};
+      if (theme && theme !== 'auto') document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
+  <link rel="preload" href="build/fonts/ia-writer-quattro-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="build/app-style.css">
+  <script type="module" src="build/app.js"></script>
+</head>
+<body>
+  <div id="app">
+    <header class="bar" id="top">
+      <button type="button" popovertarget="docs" data-name="Documents" data-keys="Mod-\">Documents</button>
+      <span id="title"></span>
+      <nav aria-label="View and export">
+        <button type="button" id="toggle-preview" aria-pressed="false" data-name="Preview" data-keys="Mod-e">Preview</button>
+        <button type="button" popovertarget="display" aria-label="Display settings" title="Display settings">Aa</button>
+        <button type="button" popovertarget="export">Export</button>
+      </nav>
+    </header>
+
+    <main>
+      <section id="write" aria-label="Editor"></section>
+      <section id="preview" aria-label="Preview" tabindex="0" hidden><article id="page"></article></section>
+    </main>
+
+    <footer class="bar" id="strip">
+      <div id="marks" role="toolbar" aria-label="Dumbdown marks"></div>
+      <span id="count"></span>
+    </footer>
+  </div>
+
+  <aside id="docs" popover aria-label="Documents">
+    <div class="docs-head">
+      <a href="/" class="wordmark"><span>//</span> dumbdown</a>
+      <button type="button" id="new-doc" class="primary">New document</button>
+    </div>
+    <ul id="doc-list"></ul>
+    <div class="docs-foot">
+      <button type="button" id="open-file">Open a .txt or .md file</button>
+      <p>Documents are saved in this browser only. Export the ones you want to keep.</p>
+    </div>
+  </aside>
+
+  <div id="display" class="panel" popover aria-label="Display settings">
+    <fieldset class="faces">
+      <legend>Typeface</legend>
+      <label><input type="radio" name="face" value="quattro"><span class="face-quattro">Aa</span>Quattro</label>
+      <label><input type="radio" name="face" value="mono"><span class="face-mono">Aa</span>Mono</label>
+      <label><input type="radio" name="face" value="native"><span class="face-native">Aa</span>Native</label>
+      <label><input type="radio" name="face" value="serif"><span class="face-serif">Aa</span>Serif</label>
+    </fieldset>
+    <div class="row">
+      <span id="size-label">Text size</span>
+      <div class="stepper" role="group" aria-labelledby="size-label">
+        <button type="button" id="smaller" aria-label="Smaller">−</button>
+        <output id="size"></output>
+        <button type="button" id="larger" aria-label="Larger">+</button>
+      </div>
+    </div>
+    <fieldset class="choice">
+      <legend>Line length</legend>
+      <label><input type="radio" name="width" value="short"><span>Short</span></label>
+      <label><input type="radio" name="width" value="medium"><span>Medium</span></label>
+      <label><input type="radio" name="width" value="long"><span>Long</span></label>
+    </fieldset>
+    <fieldset class="choice">
+      <legend>Theme</legend>
+      <label><input type="radio" name="theme" value="auto"><span>Auto</span></label>
+      <label><input type="radio" name="theme" value="light"><span>Light</span></label>
+      <label><input type="radio" name="theme" value="dark"><span>Dark</span></label>
+    </fieldset>
+    <label class="switch"><span>Focus on one paragraph</span><input type="checkbox" name="focus"></label>
+    <label class="switch"><span>Check spelling</span><input type="checkbox" name="spellcheck"></label>
+  </div>
+
+  <div id="export" class="panel menu" popover aria-label="Export">
+    <button type="button" data-export="copy">Copy everything</button>
+    <button type="button" data-export="txt">Plain text <span>.txt</span></button>
+    <button type="button" data-export="md">Markdown <span>.md</span></button>
+    <button type="button" data-export="pdf">Print or save as PDF <span>.pdf</span></button>
+  </div>
+
+  <input type="file" id="file" accept=".md,.markdown,.txt,.dd,text/plain,text/markdown" multiple hidden>
+  <div id="toast" role="status" popover="manual"></div>
+  <div id="drop" aria-hidden="true">Drop to open</div>
+  <noscript>The editor needs JavaScript. Dumbdown itself doesn't: any text file will do.</noscript>
+</body>
+</html>
